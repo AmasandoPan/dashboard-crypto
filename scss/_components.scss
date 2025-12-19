@@ -1,0 +1,78 @@
+@use "sass:color";
+
+@use "../scss/variables" as vars;
+
+@mixin glow-hover($color) {
+  &:hover {
+    box-shadow: 0 0 15px $color;
+    transition: all 0.3s ease;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+
+  // Añade esto para que el contenido siempre esté centrado y no se rompa
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 250px; // Altura mínima en lugar de fija
+  height: 100%; // Para que todas las tarjetas de la fila midan lo mismo
+
+  h3 {
+    font-size: 1.2rem; // Tamaño relativo
+    margin-bottom: 1rem;
+  }
+}
+
+$glow-colors: (
+  "primary": #bc13fe,
+  "danger": #ff0055,
+  "success": #00ff88,
+);
+
+@each $name, $value in $glow-colors {
+  .border-glow-#{$name} {
+    border: 2px solid $value;
+    box-shadow: 0 0 10px rgba($value, 0.5);
+  }
+}
+
+.modal-header-custom {
+  background: linear-gradient(
+    45deg,
+    vars.$primary,
+    color.scale(vars.$primary, $lightness: -30%)
+  );
+
+  color: white;
+}
+.alert-dismissible {
+  display: flex;
+  align-items: center;
+  padding-right: 3rem; 
+
+  .close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%; 
+    padding: 0 1rem;
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    line-height: 1;
+
+    &:focus {
+      outline: none; 
+    }
+
+    span {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+}

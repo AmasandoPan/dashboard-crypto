@@ -1,0 +1,35 @@
+@use "../scss/variables" as vars;
+
+@use "../vendor/scss/bootstrap" with (
+  $primary: vars.$primary,
+  $dark: vars.$dark,
+  $enable-rounded: vars.$enable-rounded,
+  $enable-shadows: vars.$enable-shadows,
+  $font-family-base: vars.$font-family-sans-serif
+);
+
+// Cargar componentes propios
+
+@use "../scss/components";
+
+// Estilos globales adicionales
+
+body {
+  background-color: vars.$dark;
+
+  color: white;
+}
+
+.btn-primary {
+  @include components.glow-hover(vars.$primary);
+}
+
+.btn-danger {
+  @include components.glow-hover(#ff0055);
+}
+
+.display-4 {
+  // clamp permite un tamaño mínimo, uno preferido y uno máximo
+  font-size: clamp(1.5rem, 5vw, 3.5rem) !important;
+  word-wrap: break-word; // Evita que "ETH" se salga de la tarjeta
+}
